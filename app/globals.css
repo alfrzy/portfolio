@@ -1,26 +1,111 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, "Inter", sans-serif);
+  background: #FBFBFB;
+  color: #121212;
+}
+
+body.dark {
+  background: theme("colors.midnight");
+  color: #fff;
+}
+
+.massive {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.cursor-dot {
+  @apply fixed w-2 h-2 bg-brand rounded-full pointer-events-none z-[9999] opacity-0 transition-opacity duration-300;
+}
+
+.cursor-ring {
+  @apply fixed w-10 h-10 border-2 border-brand rounded-full pointer-events-none z-[9998] opacity-0 transition-opacity duration-300;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background-size: 1000px 100%;
+  @apply animate-shimmer;
+}
+
+.barcode-laser {
+  @apply absolute w-full h-0.5 bg-brand opacity-60 top-0 animate-barcode;
+  box-shadow: 0 0 10px theme("colors.brand");
+}
+
+.glass-sticky {
+  @apply backdrop-blur-[10px] bg-white/70;
+}
+
+.glass-sticky.dark {
+  @apply bg-midnight/70;
+}
+
+.fade-in-up {
+  @apply animate-fadeInUp;
+}
+
+.slide-in-left {
+  @apply animate-slideInLeft;
+}
+
+.slide-in-right {
+  @apply animate-slideInRight;
+}
+
+.scale-in {
+  @apply animate-scaleIn;
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #FBFBFB, #E8F0FE, #F0E6FF, #FBFBFB);
+  background-size: 400% 400%;
+  @apply animate-gradient;
+}
+
+.floating-blob {
+  @apply absolute rounded-full blur-3xl opacity-30 pointer-events-none;
+}
+
+.blob-1 {
+  @apply w-96 h-96 bg-brand animate-float;
+  top: -10%;
+  left: -5%;
+}
+
+.blob-2 {
+  @apply w-80 h-80 bg-purple-400 animate-float-delayed;
+  top: 40%;
+  right: -10%;
+}
+
+.blob-3 {
+  @apply w-72 h-72 bg-blue-400 animate-float;
+  bottom: 10%;
+  left: 20%;
+}
+
+.blob-4 {
+  @apply w-64 h-64 bg-indigo-400 animate-pulse-glow;
+  top: 20%;
+  right: 30%;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-sm border border-white/50 shadow-xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand to-purple-600;
 }
